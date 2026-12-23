@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the relevant working paper by title and version."
+title: "First drops of the F-pure threshold of reduced binary forms"
+authors:
+  - name: "Puniru"
+version: "1.0"
+date-released: 2026-12-23
+repository-code: "https://github.com/Puniru01/f-pure-thresholds-and-sections"
+url: "https://github.com/Puniru01/f-pure-thresholds-and-sections/tree/v1.0/papers/binary-strata"
+abstract: "AI-assisted mathematical working paper. Circulated for review."

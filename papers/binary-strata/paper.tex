@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,graphicx,xcolor,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{23,54,89}
+\definecolor{accent}{RGB}{12,96,101}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=ink,pdfauthor={Puniru},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\sffamily Puniru\quad / \quad Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily F1\quad / \quad v1.0}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{4em}\tolerance=1600
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=8000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitformula}[2]{\sbox{\formula}{$\displaystyle #2$}\ifdim\wd\formula>#1\typeout{WIDE FORMULA \the\wd\formula\space at \the\inputlineno}\resizebox{#1}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\newcommand{\piece}[2]{\clearpage\phantomsection\label{part:#1}\pdfbookmark[1]{Part #1. #2}{piece:#1}\noindent{\color{accent}\sffamily\bfseries PART #1}\par\nobreak\noindent{\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\subhead}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE \quad / \quad F1 \quad / \quad 23 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries First drops of the F-pure threshold of reduced binary forms\par}\vspace{5pt}
+\noindent Puniru \hfill \textit{Working paper, version 1.0}\par
+\vspace{7pt}\hrule\vspace{8pt}
+\noindent\textbf{Abstract.} A Jacobian calculation gives smoothness and codimension for each nonempty first-drop stratum of reduced binary forms. We apply this to the prescribed truncation in Smith and Vraciu's Conjecture 6.1 and study the generic value on each component of the middle-coefficient hypersurface.
+\par\noindent\textbf{Reading guide.} Smith and Vraciu establish the first two periods. Their Theorem 6.5 concerns the full parameter space at the first level. Here the calculation at arbitrary first drops takes place on the reduced locus. The minimum over all reduced forms is a separate question.
+\par\medskip
+\noindent\hyperref[part:I]{I.\enspace Smooth binary threshold strata and Smith--Vraciu Conjecture 6.1}\hfill\pageref{part:I}\par
+\vfill
+\noindent{\small\textbf{Status.} This AI-assisted manuscript is circulated for scrutiny. It has not undergone external peer review or formal verification. References to sections and equation numbers are local to each part unless a different part is specified. Source comparisons and the scope of the checks accompany the manuscript.}
+\piece{I}{Smooth binary threshold strata and Smith--Vraciu Conjecture 6.1}
+Over an algebraically closed field of characteristic $p$, put $S=K[X,Y]$, $I_q=(X^q,Y^q)$ for $q=p^e$. Work in the open subset $\mathcal U_d\subset\mathbb P(S_d)$ of reduced forms, $d\ge3$. All thresholds are at the homogeneous maximal ideal. Write
+\begin{equation*}
+\fitformula{\linewidth}{
+m_q=\min\{m:f^m\in I_q\},\qquad
+    {\rm fpt}(f)=\lim_{e\to\infty}m_q/q .
+}
+\end{equation*}
+Here $p(m_q-1)<m_{pq}\le p m_q$ by testing monomials under Frobenius. In particular an ideal membership gives the corresponding upper bound on the threshold.
+
+\textbf{Theorem 1.} Let $d\ge4$, $p\nmid d$. Let $e\ge1$ be minimal with $2p^e\equiv2\pmod d$ and suppose $2p^i\not\equiv1\pmod d$ for every $1\le i<e$. Then there exists a reduced binary form of degree $d$ with
+\begin{equation*}
+\fitformula{\linewidth}{
+{\rm fpt}(f)=\frac{2p^e-2}{d p^e}.
+}
+\end{equation*}
+In fact these forms constitute a dense open set on every component of the hypersurface of vanishing middle coefficient in \S{}3. That hypersurface is reduced.
+
+This is the statement asked for in \href{https://arxiv.org/pdf/2207.11800\#page=18}{K. E. Smith and A. Vraciu, \emph{Values of the F-pure threshold for homogeneous polynomials}, Conjecture 6.1}, with an additional assertion on the locus. They prove the cases $e=1,2$. We use their hypersurface strategy and include the needed nonvanishing calculation from their \S{}5. The further input is a uniform Jacobian computation at a first drop, which treats all the earlier strata at once. The minimum over all reduced forms is a separate question raised separately in \href{https://arxiv.org/pdf/2207.11800\#page=28}{Smith and Vraciu, Remark 8.4}.
+
+\subhead{1. First drops}
+
+Write $a_i=\lfloor 2p^i/d\rfloor$, $r_i=2p^i-d a_i$ for $i\ge1$. Consider the first index $i$ for which
+\begin{equation*}
+\fitformula{.90\linewidth}{
+d m_q<2q,\qquad q=p^i .
+}\tag{1}
+\end{equation*}
+If there is none, the threshold is $2/d$ by degree in the binary quotient. At a first index we have $p\nmid m_q$. Otherwise division by $p$ gives an earlier drop, including the impossible degree $<2$ for a nonconstant power at $q=1$.
+
+Let $a=m_q$, $r=2q-ad>0$, $P=f^{a-1}$, and $J=(I_q:P)$. Pairing complementary monomials in $S/I_q$ shows that $(S/J)_{d+r-2}$ is nonzero. Indeed
+\begin{equation*}
+\fitformula{\linewidth}{
+2q-2-\deg P=d+r-2
+}
+\end{equation*}
+and $P$ survives. The ideal $J$ contains $f$ and its two partial derivatives, since differentiating $f^a\in I_q$ preserves membership and $a$ is a unit. These forms have no common projective zero because $f$ is reduced.
+
+A generic linear combination of the two partial derivatives is coprime to $f$. The quotient by this pair of degrees $d,d-1$ has top degree $2d-3$ by the two-variable complete intersection formula. It follows that $r\le d-1$. If $p\nmid d$, the partial derivatives alone are coprime by Euler's formula, giving $r\le d-2$. If $p\mid d$, $r$ is divisible by $p$, again giving $r\le d-2$. Consequently $a=a_i$ and $1\le r_i\le d-2$.
+
+Once (1) holds, for \textbf{every} power $T$ of $p$ we have
+\begin{equation*}
+\fitformula{.90\linewidth}{
+m_{qT}=T m_q .
+}\tag{2}
+\end{equation*}
+Indeed write $f^a=X^q U+Y^q V$. In degree below $2q$ this representation is unique. If $f^{aT-1}\in I_{qT}$ then multiplying its representation by $f$ and using uniqueness below $2qT$ gives $f\mid U^T,V^T$. Since $f$ is reduced, $f\mid U,V$, contrary to the definition of $a$. This proves (2) and hence $\mathrm{fpt}(f)=a_i/p^i$. In particular the first index is recoverable from the reduced denominator. These arguments also recover the truncation property used in Smith--Vraciu \S{}5.
+
+\subhead{2. The scheme of a first drop}
+
+\textbf{Theorem 2.} At each possible first index $i$, the stratum in $\mathcal U_d$ is smooth, of pure codimension $r_i-1$ if nonempty, with its natural scheme structure given by the coefficient equations and exclusion of all earlier drops.
+
+To see the scheme explicitly, require $f^{a_i}\in I_q$ and exclude (1) at each previous index. Since $r_i>0$, \S{}1 ensures this is exactly the desired first-drop locus on reduced forms. Exclusion of an earlier drop is open, as its occurrence is tested by $f^{\lfloor (2p^j-1)/d\rfloor}\in I_{p^j}$ at that index $j$.
+
+At any point of this nonempty stratum the equations take values in $(S/I_q)_{ad}$ of dimension $r-1$ for $a=a_i,r=r_i$. At a solution their differential on the affine cone, up to the unit $a$, is
+\begin{equation*}
+\fitformula{\linewidth}{
+S_d\longrightarrow(S/I_q)_{ad},
+                                      \quad B\mapsto P B .
+}
+\end{equation*}
+It is onto. Otherwise by the perfect pairing in $S/I_q$ a nonzero $G$ of degree $r-2$ satisfies $GP=0$ in that quotient. Indeed $GP$ pairs to zero with every degree $d$ form. Thus $G\in J$. For $r=1$ there are no equations. For $r=2$ a nonzero constant in $J$ is impossible. For positive $\deg G$, choose $H\in J_d$ coprime to $G$. This is possible since $J_d$ has no base point by the forms in \S{}1 and multiplication by linear forms. But the quotient by $(G,H)$ has top degree $(r-2)+d-2<d+r-2$, contradicting the nonvanishing in \S{}1. This proves surjectivity. The scalar direction lies in the kernel, so the projective Jacobian has the same rank. The theorem follows. $\square$
+
+\subhead{3. The period hypersurface}
+
+In Theorem 1 the earlier remainders are all at least three. Indeed none can be zero since $p\nmid d$ and $d\ge4$, one is excluded and two cannot occur by minimality. Put $q=p^e$ and $a=a_e=(2q-2)/d>0$. Since $ad=2q-2$, the entire ideal test is the vanishing of
+\begin{equation*}
+\fitformula{\linewidth}{
+C(f)=[X^{q-1}Y^{q-1}] f^a .
+}
+\end{equation*}
+
+We recall the nonvanishing on the discriminant used in \href{https://arxiv.org/pdf/2207.11800\#page=16}{Smith--Vraciu, Theorem 5.6 and Lemma 5.11}. Take a generic multiple of $X^2$ of degree $d$, using only $Y$-exponents $0,\ldots,d-2$. Write $a_i=p a_{i-1}+\alpha_i$ with $a_0=0$, $0\le\alpha_i<p$. One can successively realize a $Y$-exponent $j_i$ with nonzero polynomial coefficient in $f^{a_i}$ satisfying
+\begin{equation*}
+\fitformula{\linewidth}{
+da_i-p^i+2\le j_i\le p^i-1\quad(1\le i<e),
+                 \qquad j_e=q-1 .
+}
+\end{equation*}
+For $i=1<e$ use $0\le j_1\le(d-2)a_1$ and intersect with the displayed interval. It is nonempty by $r_1\ge3$ and $2a_1\le p-2$, the latter from $da_1\le2p-3$, $d\ge4$ and integrality. If $e=1$, use $2a\le p-1$ directly. At a later step the available interval
+\begin{equation*}
+\fitformula{\linewidth}{
+[p j_{i-1},\,p j_{i-1}+(d-2)\alpha_i]
+}
+\end{equation*}
+starts at most at $p^i-p$ and ends at least at $da_i-p^i+2p-2\alpha_i\ge da_i-p^i+2$. It intersects the required interval, and at the last step it contains $q-1$. All exponents in one digit's interval occur since the digit is below $p$. There is no cancellation across choices of the previous exponent, since in a monomial of coefficient variables the last digit records exactly the factors chosen in the new digit. This proves $C$ is nonzero even on this family with a double root.
+
+Thus $C=0$ is a nonempty hypersurface and no component lies in the irreducible discriminant locus, which is the image of $(L,g)\mapsto L^2g$ and has dimension $d-1$. Every component meets $\mathcal U_d$ in dimension $d-1$. By Theorem 2 the earlier first-drop strata all have dimension at most $d-2$. Consequently a dense open subset of each component has its first drop at $e$. By (2) it has the required threshold. The Jacobian has full rank there, so $C$ has no repeated irreducible factor. This proves Theorem 1. $\square$
+
+More generally, if $a_i>0$, $1\le r_i\le d-2$ and the equations $f^{a_i}\in I_{p^i}$ have a reduced solution, then a strict record low $r_i<r_j$ for all $1\le j<i$ guarantees that the exact stratum at $i$ is nonempty. The equations have codimension at most $r_i-1$ and the earlier strata have strictly higher codimension. Existence of a reduced solution here is automatic if \textbf{any} earlier drop is already realized, since (2) propagates it and $d m_{p^i}<2p^i$. When $r_i=1$, there are no equations at all. This argument does not supply the first reduced solution at an arbitrary index with no earlier one.
+
+The two-variable Jacobian argument only uses a complete intersection in two variables. It does not imply the same codimension statement for higher-dimensional hypersurfaces.
+\par\bigskip\noindent{\large\bfseries\color{ink} Sources and further reading}\par
+\par\noindent{\small Smith and Vraciu, Values of the F-pure threshold for homogeneous polynomials, Sections 5--6 and Remark 8.4.\quad \url{https://arxiv.org/pdf/2207.11800#page=18}}
+\par\noindent{\small Smith and Vraciu, Values of the F-pure threshold for homogeneous polynomials.\quad \url{https://doi.org/10.1112/jlms.12774}}
+\par\noindent{\small Hernández et al., F-pure thresholds of homogeneous polynomials, Theorem 4.4.\quad \url{https://arxiv.org/abs/1404.3772}}
+\end{document}
